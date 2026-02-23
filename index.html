@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FlowForge — n8n Automation Agency | Free Audit • Starter Builds • Managed Automation</title>
+  <meta name="description" content="FlowForge builds and runs n8n automations that save time, reduce errors and scale operations. Free audit, starter builds, managed subscriptions, migration pilots and templates." />
+  <style>
+    /* Mobile-first base styles */
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent-1:linear-gradient(135deg,#6ee7b7 0%,#3b82f6 100%);
+      --accent-2:linear-gradient(135deg,#7c3aed 0%,#ec4899 100%);
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --success:#10b981;
+      --danger:#ef4444;
+      --radius:12px;
+      --max-width:1100px;
+      --shadow: 0 6px 18px rgba(2,6,23,0.6);
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(59,130,246,0.08), transparent), radial-gradient(1000px 500px at 90% 90%, rgba(124,58,237,0.06), transparent),var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:20px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{width:100%;max-width:var(--max-width)}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:var(--accent-1);box-shadow:var(--shadow);display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#04263b}
+    .brand h1{font-size:16px;margin:0}
+    nav{display:flex;gap:18px;align-items:center}
+    a.cta{background:var(--accent-2);padding:10px 14px;border-radius:10px;color:white;text-decoration:none;font-weight:600;box-shadow:0 8px 30px rgba(236,72,153,0.16);}
+    a.ghost{color:var(--muted);text-decoration:none}
+
+    /* Hero */
+    .hero{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:var(--radius);padding:20px;margin:6px 0;display:grid;grid-template-columns:1fr;gap:18px;box-shadow:var(--shadow)}
+    .hero-inner{display:flex;flex-direction:column;gap:12px}
+    .eyebrow{color:var(--muted);font-size:13px;margin-bottom:2px}
+    .h{font-size:22px;margin:0}
+    .sub{color:var(--muted);font-size:15px;margin:0}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+    .secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--muted);}
+
+    /* KPI strip */
+    .kpis{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+    .kpi{background:var(--glass);padding:10px 12px;border-radius:10px;min-width:120px;text-align:center}
+    .kpi strong{display:block;font-size:18px}
+
+    /* Packages */
+    .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .card h3{margin:0 0 6px 0}
+    .price{font-size:20px;font-weight:700}
+    .feature-list{color:var(--muted);font-size:14px;margin-top:8px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass-2);font-size:12px;color:var(--muted);}
+
+    /* Marketplace */
+    .market{margin-top:18px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .search{flex:1}
+    .template-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .template{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    .template img{width:80px;height:56px;border-radius:8px;object-fit:cover}
+    .template h4{margin:0}
+    .meta{color:var(--muted);font-size:13px}
+
+    /* Case studies */
+    .case-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+
+    /* Footer */
+    footer{margin-top:22px;padding:18px 0;color:var(--muted);font-size:13px}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:60}
+    .modal[aria-hidden="false"]{display:flex}
+    .modal-card{width:94%;max-width:680px;background:linear-gradient(180deg,#071023, #081226);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Forms */
+    label{display:block;font-size:13px;margin-bottom:6px}
+    input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:14px}
+    button{cursor:pointer}
+
+    /* Responsive upgrades */
+    @media(min-width:820px){
+      .hero{grid-template-columns:1fr 420px}
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .template-grid{grid-template-columns:repeat(2,1fr)}
+      .case-grid{grid-template-columns:repeat(2,1fr)}
+    }
+
+    /* Micro interactions */
+    .card, .template{transition:transform .16s ease, box-shadow .16s ease}
+    .card:hover, .template:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(2,6,23,0.6)}
+    .logo{transition:transform .2s}
+    .logo:hover{transform:scale(1.04)}
+
+    /* Accessibility focus */
+    a:focus,button:focus,input:focus{outline:3px solid rgba(59,130,246,0.2);outline-offset:3px}
+
+  </style>
+</head>
+<body>
+  <div class="container" id="page">
+    <header aria-label="main header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">FF</div>
+        <div>
+          <h1>FlowForge</h1>
+          <div class="muted" style="color:var(--muted);font-size:13px">n8n Automation Agency</div>
+        </div>
+      </div>
+      <nav aria-label="primary navigation">
+        <a class="ghost" href="#templates">Templates</a>
+        <a class="ghost" href="#pricing">Pricing</a>
+        <a class="ghost" href="#security">Security</a>
+        <a class="cta" href="#audit" id="bookAudit">Book free audit</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div class="eyebrow">Start with a free audit • 2-week pilot refundable</div>
+          <h2 id="hero-title" class="h">We build n8n automations that cut manual work and scale operations</h2>
+          <p class="sub">FlowForge helps SaaS, ecommerce and professional services teams deploy reliable, observable n8n workflows — fast. Free audit, starter builds, and SLA-backed managed hosting.</p>
+
+          <div class="actions">
+            <a class="cta" href="#audit">Book free audit</a>
+            <a class="secondary" href="#pricing">See pricing & plans</a>
+            <a class="secondary" href="#templates">Browse templates</a>
+          </div>
+
+          <div class="kpis" aria-hidden="true">
+            <div class="kpi"><span class="pill">Avg time saved</span><strong>12 hrs / wk</strong><span class="meta">per customer</span></div>
+            <div class="kpi"><span class="pill">Avg ROI</span><strong>4.3x</strong><span class="meta">first 6 months</span></div>
+            <div class="kpi"><span class="pill">Uptime</span><strong>99.95%</strong><span class="meta">SLA available</span></div>
+          </div>
+        </div>
+
+        <aside class="card" aria-label="Quick start">
+          <h3>Quick start: SaaS onboarding & billing</h3>
+          <p class="meta">One-click starter template, webhook + Stripe reconciliation + HubSpot sync.</p>
+          <div style="margin-top:10px">
+            <div class="pill">Time-to-deploy: 3 days</div>
+            <div style="height:10px"></div>
+            <button class="cta" onclick="openTemplateModal('SaaS Onboarding & Billing')">Install starter</button>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">Or start with a free 30–60min audit — we send a short opportunity report you can use to justify the project.</div>
+        </aside>
+      </section>
+
+      <!-- Packages -->
+      <section id="pricing" aria-labelledby="pricing-title" class="grid" style="margin-top:18px">
+        <div class="card">
+          <h3 id="pricing-title">Free Automation Audit</h3>
+          <p class="feature-list">30–60 minute call, gap analysis, 1-page opportunity report with estimated ROI and recommended starter workflow.</p>
+          <div style="margin-top:12px">
+            <div class="pill">Free</div>
+            <div style="height:10px"></div>
+            <a class="cta" href="#audit">Book audit</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Starter Build</h3>
+          <p class="feature-list">One high-impact workflow (up to 6 nodes), testing & 30 days support, docs + video walkthrough, preflight checklist.</p>
+          <div style="margin-top:12px">
+            <div class="price">$2,500</div>
+            <div class="meta">One-off price • Refundable credit with pilot</div>
+            <div style="height:10px"></div>
+            <a class="cta" href="#contact" aria-label="Buy Starter Build">Buy Starter</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Managed Automation</h3>
+          <p class="feature-list">Hosted (cloud or self-hosted/VPC), monitoring & alerts, monthly improvements, SLA: 99.95% uptime, role-based access & daily backups.</p>
+          <div style="margin-top:12px">
+            <div class="price">From $850 / mo</div>
+            <div class="meta">Includes 2 starter installs + monitoring dashboard</div>
+            <div style="height:10px"></div>
+            <a class="cta" href="#contact">Get started</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Template Marketplace -->
+      <section id="templates" class="market" aria-labelledby="templates-title">
+        <h2 id="templates-title">Template Marketplace</h2>
+        <p class="sub">Reusable, verticalized templates with install notes, demo videos and one-click install options.</p>
+
+        <div class="filters">
+          <input id="search" class="search" placeholder="Search templates (e.g., Stripe, HubSpot, Shopify)" aria-label="Search templates" />
+          <select id="filter-vertical" aria-label="Filter by vertical">
+            <option value="all">All verticals</option>
+            <option value="saas">SaaS</option>
+            <option value="ecommerce">Ecommerce</option>
+            <option value="services">Professional services</option>
+          </select>
+          <select id="filter-complexity" aria-label="Filter by complexity">
+            <option value="all">All complexity</option>
+            <option value="starter">Starter</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+
+        <div class="template-grid" id="templates-list">
+          <article class="template" data-vertical="saas" data-complexity="starter">
+            <img alt="thumbnail" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='90'><rect width='100%' height='100%' fill='%23071b2b'/><text x='10' y='50' fill='%23fff' font-size='12'>SaaS Onboard</text></svg>"/>
+            <div>
+              <h4>SaaS Onboarding & Billing</h4>
+              <div class="meta">Stripe → CRM → Welcome email • Time-to-deploy: 3 days • Starter</div>
+              <div style="margin-top:8px"><button class="cta" onclick="openTemplateModal('SaaS Onboarding & Billing')">Preview & install</button></div>
+            </div>
+          </article>
+
+          <article class="template" data-vertical="ecommerce" data-complexity="intermediate">
+            <img alt="thumbnail" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='90'><rect width='100%' height='100%' fill='%23071218'/><text x='10' y='50' fill='%23fff' font-size='12'>Order Recon</text></svg>"/>
+            <div>
+              <h4>Ecommerce Order Reconciliation</h4>
+              <div class="meta">Shopify → Shippo → QuickBooks • 1-week deploy • Intermediate</div>
+              <div style="margin-top:8px"><button class="cta" onclick="openTemplateModal('Ecommerce Order Reconciliation')">Preview & install</button></div>
+            </div>
+          </article>
+
+          <article class="template" data-vertical="services" data-complexity="starter">
+            <img alt="thumbnail" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='90'><rect width='100%' height='100%' fill='%2301121a'/><text x='10' y='50' fill='%23fff' font-size='12'>Time-to-Invoice</text></svg>"/>
+            <div>
+              <h4>Professional Services: Time→Invoice</h4>
+              <div class="meta">Timesheet → Invoice generation → Accounting sync • Starter</div>
+              <div style="margin-top:8px"><button class="cta" onclick="openTemplateModal('Time-to-Invoice')">Preview & install</button></div>
+            </div>
+          </article>
+
+          <article class="template" data-vertical="saas" data-complexity="advanced">
+            <img alt="thumbnail" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='90'><rect width='100%' height='100%' fill='%23071220'/><text x='10' y='50' fill='%23fff' font-size='12'>Churn Reactor</text></svg>"/>
+            <div>
+              <h4>Churn Risk Detection (AI)</h4>
+              <div class="meta">Events → ML inference → Retention playbook • Advanced</div>
+              <div style="margin-top:8px"><button class="cta" onclick="openTemplateModal('Churn Risk Detection')">Preview & install</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Case studies & trust -->
+      <section aria-labelledby="case-title" style="margin-top:18px">
+        <h2 id="case-title">Case Studies</h2>
+        <p class="sub">Quantified outcomes and migration stories.</p>
+        <div class="case-grid">
+          <article class="card">
+            <h3>Make → n8n migration for mid-market ecommerce</h3>
+            <p class="meta">Saved 15 hrs/week and reduced failed order rate by 92%.</p>
+            <div style="margin-top:8px"><button class="secondary" onclick="openCase('Ecommerce migration', 'Saved 15 hrs/week and reduced failed order rate by 92%. Pilot converted to full project with 3 templates deployed.')">Read more</button></div>
+          </article>
+
+          <article class="card">
+            <h3>SaaS billing automation</h3>
+            <p class="meta">Automated billing reconciliations saved 18 developer hrs/month and eliminated double-billing incidents.</p>
+            <div style="margin-top:8px"><button class="secondary" onclick="openCase('SaaS billing', 'Automated billing reconciliations saved 18 developer hrs/month and eliminated double-billing incidents.')">Read more</button></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Migration + SLA + Security -->
+      <section id="security" style="margin-top:18px">
+        <h2>SLA, Hosting & Security</h2>
+        <p class="sub">Flexible hosting: cloud, self-hosted or VPC. Daily encrypted backups, RBAC, audit logging, SOC-ready controls.</p>
+        <div style="display:grid;gap:10px;margin-top:10px">
+          <div class="card"><strong>Migration</strong><p class="meta">Zapier/Make → n8n migrations with a fixed-price 2-week pilot. Migration credits applied if you proceed to a project.</p></div>
+          <div class="card"><strong>SLA</strong><p class="meta">99.95% uptime SLA available for managed plans, 1-hr P1 response window, 24/7 monitoring for Enterprise.</p></div>
+          <div class="card"><strong>Security</strong><p class="meta">VPC, private network peering, encrypted backups, RBAC, role-based approvals, quarterly security reviews.</p></div>
+        </div>
+      </section>
+
+      <!-- Audit booking form (captures 3 fields + generates report) -->
+      <section id="audit" style="margin-top:18px">
+        <h2>Book your free automation audit</h2>
+        <p class="sub">30–60 minute call. We’ll send a short opportunity report with estimated time savings and suggested starter workflow.</p>
+        <form id="auditForm" class="card" aria-label="Book free audit form">
+          <label for="name">Full name</label>
+          <input id="name" required placeholder="Jane Doe" />
+
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="you@company.com" />
+
+          <label for="usecase">Primary use case (qualifier)</label>
+          <select id="usecase">
+            <option value="saas">SaaS onboarding & billing</option>
+            <option value="ecom">Ecommerce order reconciliation</option>
+            <option value="services">Professional services invoicing</option>
+            <option value="other">Other</option>
+          </select>
+
+          <label for="budget">Estimated monthly automation budget</label>
+          <select id="budget">
+            <option value="under1k">Under $1,000</option>
+            <option value="1k-5k">$1,000–$5,000</option>
+            <option value="5kplus">$5,000+</option>
+          </select>
+
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="cta" type="submit">Book audit & generate report</button>
+            <button type="button" class="secondary" onclick="scrollToContact()">Contact sales</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Contact / lead capture -->
+      <section id="contact" style="margin-top:18px">
+        <h2>Contact & Sales</h2>
+        <p class="sub">Prefer to chat? Send a message and we’ll reply within one business day (or faster for audits).</p>
+        <form class="card" aria-label="Contact form" id="contactForm">
+          <label for="cname">Company</label>
+          <input id="cname" placeholder="Company name" />
+          <label for="message">How can we help?</label>
+          <textarea id="message" rows="4" placeholder="Short summary..." ></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px"><button class="cta">Send message</button></div>
+        </form>
+      </section>
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div>
+            <strong>FlowForge</strong>
+            <div style="color:var(--muted);margin-top:6px">n8n Expert Partner • Creator templates • SOC-ready processes</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <a class="ghost" href="#">Privacy</a>
+            <a class="ghost" href="#">Docs</a>
+            <a class="ghost" href="#">Careers</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Modal for templates & cases -->
+    <div id="modal" class="modal" role="dialog" aria-hidden="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <h3 id="modal-title">Template preview</h3>
+        <div id="modal-body" style="color:var(--muted);margin-top:8px">Loading…</div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="cta" id="installBtn">Install</button>
+          <button class="secondary" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Simple JS for modal, template filters and audit report generator
+    function openTemplateModal(name){
+      const modal=document.getElementById('modal');
+      const body=document.getElementById('modal-body');
+      document.getElementById('modal-title').innerText=name;
+      body.innerHTML = `<p class=\"meta\">Preview for <strong>${name}</strong></p><ul class=\"feature-list\"><li>Integrations: Stripe, HubSpot</li><li>Estimated deploy: 3 days</li><li>Required credentials: API keys, webhook access</li></ul><p class=\"meta\">Includes docs, demo video and 30 days support for Starter installs.</p>`;
+      modal.setAttribute('aria-hidden','false');
+      document.getElementById('installBtn').onclick = function(){ alert('Install flow: This is a demo site. In production this would trigger one-click install or checkout.'); };
+    }
+    function closeModal(){document.getElementById('modal').setAttribute('aria-hidden','true');}
+
+    // Case modal
+    function openCase(title,body){openTemplateModal(title);document.getElementById('modal-body').innerHTML = `<p class=\"meta\">${body}</p>`}
+
+    // Filters
+    const templatesList = Array.from(document.querySelectorAll('#templates-list .template'));
+    document.getElementById('search').addEventListener('input', function(e){ filterTemplates(); });
+    document.getElementById('filter-vertical').addEventListener('change', filterTemplates);
+    document.getElementById('filter-complexity').addEventListener('change', filterTemplates);
+
+    function filterTemplates(){
+      const q=document.getElementById('search').value.toLowerCase();
+      const v=document.getElementById('filter-vertical').value;
+      const c=document.getElementById('filter-complexity').value;
+      templatesList.forEach(t=>{
+        const text = (t.innerText || '').toLowerCase();
+        const vertical = t.dataset.vertical;
+        const complexity = t.dataset.complexity;
+        const matches = (q? text.includes(q): true) && (v==='all'? true: vertical===v) && (c==='all'? true: complexity===c);
+        t.style.display = matches? 'flex':'none';
+      });
+    }
+
+    // Audit form: generate opportunity report and show modal with text + download
+    document.getElementById('auditForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const usecase = document.getElementById('usecase').value;
+      const budget = document.getElementById('budget').value;
+
+      const usecaseLabel = document.querySelector('#usecase option:checked').innerText;
+      const budgetLabel = document.querySelector('#budget option:checked').innerText;
+
+      const report = `Opportunity Report
+
+Contact: ${name} <${email}>
+Primary use case: ${usecaseLabel}
+Estimated budget: ${budgetLabel}
+
+Suggested next step: Starter Build (one high-impact workflow) or 2-week refundable pilot.
+
+Estimated time savings: 6–20 hours / week (subject to audit).
+Potential ROI: 2–6x in first 6 months depending on process complexity.
+
+Required access: API keys for systems, sample data export, admin webhook access.
+
+Notes: Follow up with scheduling link to book 30–60min audit call.`;
+
+      openModalWithReport(report);
+
+      // In production we'd POST this lead to CRM here
+    });
+
+    function openModalWithReport(text){
+      openTemplateModal('Opportunity report');
+      const body=document.getElementById('modal-body');
+      body.innerHTML = `<pre style="white-space:pre-wrap;color:var(--muted);font-size:13px;margin:0 0 8px 0">${text}</pre>` +
+        `<div style="display:flex;gap:8px"><button class="cta" onclick="downloadReport()">Download report</button><button class="secondary" onclick="copyReport()">Copy to clipboard</button></div>`;
+    }
+
+    function downloadReport(){
+      const pre = document.querySelector('#modal-body pre');
+      const text = pre? pre.innerText : '';
+      const blob = new Blob([text], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'opportunity-report.txt';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+    function copyReport(){
+      const pre = document.querySelector('#modal-body pre');
+      const text = pre? pre.innerText : '';
+      navigator.clipboard && navigator.clipboard.writeText(text).then(()=>{ alert('Report copied to clipboard'); }, ()=>{ alert('Unable to copy.'); });
+    }
+
+    // Contact form basic action
+    document.getElementById('contactForm').addEventListener('submit', function(e){ e.preventDefault(); alert('Thanks — we\'ll get back to you.'); });
+
+    function scrollToContact(){ document.getElementById('contact').scrollIntoView({behavior:'smooth'}); }
+
+    // close modal when pressing Esc
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+
+  </script>
+</body>
+</html>
